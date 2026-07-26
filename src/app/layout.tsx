@@ -6,6 +6,7 @@ import { Navbar } from "@/components/sections/navbar";
 import { Footer } from "@/components/sections/footer";
 import { IntroLoader } from "@/components/ui/intro-loader";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { MarketerBear } from "@/components/bear/marketer-bear";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -65,6 +66,7 @@ export default function RootLayout({
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
+        <MarketerBear />
         <Analytics />
         <SpeedInsights />
       </body>

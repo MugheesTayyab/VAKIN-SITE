@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
+import { clearFakeUser, getFakeUser, type FakeUser } from "@/lib/fake-auth";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -23,7 +24,12 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const [user, setUser] = useState<FakeUser | null>(null);
   const pathname = usePathname();
+
+  // Fake-auth session state; re-read on every route change so the
+  // navbar reflects login/logout immediately after redirects.
+  useEffect(() => setUser(getFakeUser()), [pathname]);
   const reduce = useReducedMotion();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const lastY = useRef(0);
@@ -113,7 +119,27 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-3 lg:flex">
+          {user ? (
+            <button
+              title="Log out"
+              aria-label={`Logged in as ${user.name}. Log out`}
+              onClick={() => {
+                clearFakeUser();
+                setUser(null);
+              }}
+              className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-ink text-sm font-bold text-white transition-transform duration-200 hover:scale-105"
+            >
+              {user.name.charAt(0).toUpperCase()}
+            </button>
+          ) : (
+            <Link
+              href="/login"
+              className="text-sm font-medium text-stone-600 transition-colors duration-200 hover:text-ink"
+            >
+              Log in
+            </Link>
+          )}
           <Button href="/contact" size="sm">
             Book a call
           </Button>
@@ -159,7 +185,26 @@ export function Navbar() {
                 </motion.li>
               ))}
             </ul>
-            <div className="mt-auto">
+            <div className="mt-auto space-y-3">
+              {user ? (
+                <button
+                  onClick={() => {
+                    clearFakeUser();
+                    setUser(null);
+                    setOpen(false);
+                  }}
+                  className="w-full cursor-pointer py-2 text-center text-sm text-stone-400 transition-colors hover:text-white"
+                >
+                  Log out ({user.name})
+                </button>
+              ) : (
+                <Link
+                  href="/login"
+                  className="block w-full py-2 text-center text-sm text-stone-400 transition-colors hover:text-white"
+                >
+                  Log in
+                </Link>
+              )}
               <Button href="/contact" size="lg" className="w-full">
                 Book a free strategy call
               </Button>

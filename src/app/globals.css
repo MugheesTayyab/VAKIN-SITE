@@ -117,13 +117,21 @@
     text-transform: uppercase;
   }
 
-  /* Grid-paper background (hero, how-it-works) */
+  /* Grid-paper background (hero, how-it-works). On precise-pointer
+     devices the grid is fixed to the viewport, so text streams over a
+     steady backdrop: cheap, GPU-free scroll depth. (iOS ignores fixed
+     attachment, so touch devices keep normal scrolling.) */
   .bg-grid-paper {
     background-image:
       linear-gradient(to right, #f0efed 1px, transparent 1px),
       linear-gradient(to bottom, #f0efed 1px, transparent 1px);
     background-size: 32px 32px;
     mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 55%, transparent 100%);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bg-grid-paper {
+      background-attachment: fixed;
+    }
   }
 
   /* Marquee (CSS-only, pauses on hover, honors reduced motion) */

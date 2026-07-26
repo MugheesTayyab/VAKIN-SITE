@@ -8,9 +8,8 @@ import {
   useTransform,
 } from "framer-motion";
 import { track } from "@vercel/analytics";
-import { ArrowRight, TrendingUp, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Chip } from "@/components/ui/chip";
 import { HighlightText } from "@/components/ui/highlight-text";
 import { SegmentedToggle } from "@/components/ui/segmented-toggle";
 import { useAudience, type Audience } from "@/lib/audience-context";
@@ -57,83 +56,35 @@ const copy: Record<
   },
 };
 
-function ArtifactCardLeft() {
-  return (
-    <div className="w-[240px] rotate-[-4deg] rounded-[16px] border border-stone-200 bg-white p-4 shadow-lift">
-      <div className="flex items-center justify-between">
-        <span className="label-mono text-[10px] text-stone-400">CAMPAIGN</span>
-        <TrendingUp className="size-4 text-ink" aria-hidden />
-      </div>
-      <p className="font-display mt-2 text-lg font-bold leading-tight text-ink">
-        Launch week, planned to the hour
-      </p>
-      <div className="mt-3 h-2 rounded-full bg-stone-100">
-        <div className="h-2 w-3/4 rounded-full bg-yellow" />
-      </div>
-    </div>
-  );
-}
-
-function ArtifactCardRight() {
-  return (
-    <div className="w-[240px] rotate-[3.5deg] rounded-[16px] bg-ink p-4 text-white shadow-lift">
-      <div className="flex items-center justify-between">
-        <span className="label-mono text-[10px] text-stone-400">THE DROP</span>
-        <Sparkles className="size-4 text-yellow" aria-hidden />
-      </div>
-      <p className="font-display mt-2 text-lg font-bold leading-tight">
-        This week: 3 launches worth a look
-      </p>
-      <div className="mt-3 space-y-2">
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="flex items-center gap-2">
-            <span className="size-[6px] rounded-[2px] bg-yellow" aria-hidden />
-            <div className="h-1.5 flex-1 rounded-full bg-white/15" />
-          </div>
-        ))}
-      </div>
-      <Chip variant="yellow" className="mt-3 text-[9px]">EARLY ACCESS</Chip>
-    </div>
-  );
-}
-
 export function Hero() {
   const { audience, setAudience } = useAudience();
   const reduce = useReducedMotion();
   const c = copy[audience];
 
   const { scrollY } = useScroll();
-  const yLeft = useTransform(scrollY, [0, 600], [0, reduce ? 0 : -24]);
-  const yRight = useTransform(scrollY, [0, 600], [0, reduce ? 0 : 22]);
+  // Depth illusion: content scrolls at full speed while these decor
+  // layers drift far slower, so the page reads as layered, not flat.
+  const driftSlow = useTransform(scrollY, [0, 800], [0, reduce ? 0 : 90]);
+  const driftSlower = useTransform(scrollY, [0, 800], [0, reduce ? 0 : 50]);
   // Cinematic exit: the hero settles back and dims as you scroll past it.
   const heroFade = useTransform(scrollY, [0, 560], [1, reduce ? 1 : 0.15]);
   const heroRise = useTransform(scrollY, [0, 560], [0, reduce ? 0 : -48]);
 
   return (
-    <section className="relative overflow-hidden bg-paper pb-20 pt-32 md:pb-28 md:pt-44">
+    <section className="relative overflow-hidden bg-paper pb-16 pt-28 md:pb-24 md:pt-36">
       <div aria-hidden className="bg-grid-paper absolute inset-0" />
 
-      {/* Floating artifact cards, desktop only */}
+      {/* Slow-drifting depth layers behind the content */}
       <motion.div
         aria-hidden
-        style={{ y: yLeft }}
-        className="absolute left-[max(2vw,calc(50%-680px))] top-40 hidden xl:block"
-        initial={{ opacity: 0, x: reduce ? 0 : -32 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.5, duration: 0.7, ease: EASE }}
-      >
-        <ArtifactCardLeft />
-      </motion.div>
+        style={{ y: driftSlow }}
+        className="pointer-events-none absolute left-[6%] top-[22%] size-[300px] rounded-full bg-yellow/15 blur-[90px]"
+      />
       <motion.div
         aria-hidden
-        style={{ y: yRight }}
-        className="absolute right-[max(2vw,calc(50%-680px))] top-56 hidden xl:block"
-        initial={{ opacity: 0, x: reduce ? 0 : 32 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.62, duration: 0.7, ease: EASE }}
-      >
-        <ArtifactCardRight />
-      </motion.div>
+        style={{ y: driftSlower }}
+        className="pointer-events-none absolute right-[8%] top-[48%] hidden size-[180px] rounded-full border border-stone-200 md:block"
+      />
 
       <motion.div
         style={{ opacity: heroFade, y: heroRise }}
