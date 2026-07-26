@@ -1,0 +1,23 @@
+# VAKIN
+
+> VAKIN's sole purpose is to make marketing easier. It builds marketing products and runs marketing services for brands, started by student founders. Brands get campaigns, content, ads, and design executed for them, in-house speed without hiring in-house, plus a product suite (Pulse Prospect, Outreach Node, Funnel Forge, Signal Loop) they can use directly. Members get The Drop: a curated feed of the products VAKIN helps launch, with early access and founding deals.
+
+## Products
+- [Pulse Prospect](https://vakin.co/products#pulse-prospect): Lead discovery and scoring tool.
+- [Outreach Node](https://vakin.co/products#outreach-node): Multi channel outreach automation.
+- [Funnel Forge](https://vakin.co/products#funnel-forge): Landing page and funnel builder.
+- [Signal Loop](https://vakin.co/products#signal-loop): Cross channel campaign analytics.
+
+## For brands
+- [Services](https://vakin.co/services): Campaigns end-to-end, Content & Social, Performance Ads, Brand & Design, Web & Landing pages, On-demand execution. Sprints from $490, monthly engines from $1,490. No retainer lock-in.
+- [How pricing works](https://vakin.co/pricing): Fixed price upfront per scope. Cancel monthly plans anytime with 14 days' notice.
+- [Case studies](https://vakin.co/work)
+- [Book a call](https://vakin.co/contact): 20 minutes, no deck, reply within 24h.
+
+## For members
+- [The Drop](https://vakin.co/discover): Curated product drops, early access, free for members, always.
+
+## Company
+- [About](https://vakin.co/about): Founded by Mughees Tayyab (CEO — LLM/RAG researcher, multi-agent systems engineer) and Abdul Mannan (CTO — workflow automation engineer). CS undergraduates at FAST Islamabad, class of 2028.
+- [The Lab](https://vakin.co/lab): Open-source systems by the founders — multi-agent AI pipelines (Aetheris, AgentEval), a from-scratch NumPy transformer (MatteMind), lead-generation automation (LeadCraft), and more.
+- [Blog](https://vakin.co/blog)
